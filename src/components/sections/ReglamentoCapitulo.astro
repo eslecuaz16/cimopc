@@ -1,0 +1,57 @@
+---
+import type { CapituloReglamento } from '../../data/reglamento';
+import TablerIcon from '../ui/TablerIcon.astro';
+
+interface Props {
+  capitulo: CapituloReglamento;
+}
+
+const { capitulo } = Astro.props;
+---
+
+<article
+  id={capitulo.id}
+  class="scroll-mt-28 bg-white border border-neutral-100 rounded-sm shadow-sm overflow-hidden border-t-[7px] border-t-gold"
+>
+  <header class="px-6 pt-6 pb-4 border-b border-neutral-100 bg-cream/50">
+    <div class="flex items-start gap-4">
+      <span
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-navy text-gold"
+        aria-hidden="true"
+      >
+        <TablerIcon name={capitulo.icon} size={22} />
+      </span>
+      <div>
+        <p class="text-[9px] tracking-[0.35em] uppercase text-gold font-semibold">
+          Capítulo {capitulo.numero}
+        </p>
+        <h2 class="font-display text-2xl font-bold text-navy leading-tight mt-1">
+          {capitulo.titulo}
+        </h2>
+      </div>
+    </div>
+  </header>
+
+  <div class="px-6 py-6 space-y-4">
+    {
+      capitulo.parrafos?.map((p) => (
+        <p class="text-neutral-600 text-sm leading-relaxed">{p}</p>
+      ))
+    }
+    {
+      capitulo.items && (
+        <ul class="space-y-3">
+          {capitulo.items.map((item) => (
+            <li class="flex gap-3 text-sm text-neutral-600 leading-relaxed">
+              <span
+                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
+                aria-hidden="true"
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>

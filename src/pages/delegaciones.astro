@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DelegacionesMap from '../components/sections/DelegacionesMap.astro';
+import DelegacionesGrid from '../components/sections/DelegacionesGrid.astro';
+import SectionLabel from '../components/ui/SectionLabel.astro';
+---
+
+<BaseLayout
+  title="Delegaciones"
+  description="Delegaciones estatales e internacionales afiliadas a CIMOPC en México y el mundo."
+>
+  <div class="bg-cream border-b border-neutral-100 py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+      <SectionLabel label="Red institucional" />
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-navy">Delegaciones</h1>
+      <p class="text-neutral-600 mt-4 leading-relaxed max-w-2xl">
+        Las delegaciones son la base operativa de la Confederación. Cada representación estatal o
+        internacional coordina afiliaciones, eventos locales y comunicación con la Dirección General.
+      </p>
+    </div>
+  </div>
+  <DelegacionesMap />
+  <DelegacionesGrid showMapLink={false} />
+</BaseLayout>

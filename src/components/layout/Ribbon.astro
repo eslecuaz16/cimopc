@@ -1,0 +1,51 @@
+---
+import { SITE } from '../../data/site';
+import TablerIcon from '../ui/TablerIcon.astro';
+---
+
+<div class="bg-navy text-white/45 text-[10px] tracking-wide">
+  <div class="max-w-7xl mx-auto px-3 md:px-4 py-1.5 md:py-2 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 md:gap-4 min-w-0">
+      <a
+        href={`mailto:${SITE.email}`}
+        class="flex items-center gap-1 hover:text-white/70 transition-colors shrink-0"
+        aria-label={SITE.email}
+      >
+        <TablerIcon name="mail" size={14} class="text-white/60" />
+        <span class="hidden sm:inline truncate max-w-[140px] md:max-w-none">{SITE.email}</span>
+      </a>
+      <span class="hidden md:inline text-white/20">|</span>
+      <span class="hidden md:inline-flex md:items-center md:gap-1">
+        <TablerIcon name="map-pin" size={14} class="text-white/60" />
+        {SITE.location}
+      </span>
+    </div>
+
+    <p
+      class="text-gold font-semibold tracking-widest text-[9px] md:text-[10px] uppercase truncate px-1"
+    >
+      {SITE.lema}
+    </p>
+
+    <div class="flex items-center gap-2 md:gap-3 shrink-0">
+      <a
+        href={SITE.redes.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-white/70 transition-colors text-white/60"
+        aria-label="Facebook"
+      >
+        <TablerIcon name="brand-facebook" size={14} />
+      </a>
+      <a
+        href={SITE.redes.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-white/70 transition-colors text-white/60"
+        aria-label="Instagram"
+      >
+        <TablerIcon name="brand-instagram" size={14} />
+      </a>
+    </div>
+  </div>
+</div>

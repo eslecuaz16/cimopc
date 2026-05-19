@@ -1,0 +1,90 @@
+---
+import { SITE } from '../../data/site';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string): boolean {
+  const normalized = href.replace(/\/$/, '') || '/';
+  if (normalized === '/') return currentPath === '/';
+  return currentPath === normalized || currentPath.startsWith(`${normalized}/`);
+}
+
+const linkClass = (href: string) =>
+  [
+    'block py-2 md:py-1 px-2 text-[11px] md:text-[10px] tracking-[0.12em] md:tracking-[0.15em] uppercase font-medium transition-colors',
+    isActive(href) ? 'text-navy md:border-b-2 md:border-gold bg-cream/80 md:bg-transparent' : 'text-neutral-500 hover:text-navy hover:bg-neutral-50 md:hover:bg-transparent',
+  ].join(' ');
+---
+
+<!-- Móvil: menú colapsable -->
+<details id="mobile-nav" class="md:hidden border-t border-neutral-100 group">
+  <summary
+    class="mobile-nav-summary flex items-center justify-between px-4 py-2.5 cursor-pointer select-none list-none text-[10px] tracking-[0.2em] uppercase font-semibold text-navy"
+  >
+    <span>Menú</span>
+    <span
+      class="mobile-nav-icon flex flex-col justify-center gap-1 w-5 h-5"
+      aria-hidden="true"
+    >
+      <span class="block h-px w-full bg-navy transition-transform group-open:translate-y-[5px] group-open:rotate-45"></span>
+      <span class="block h-px w-full bg-navy transition-opacity group-open:opacity-0"></span>
+      <span class="block h-px w-full bg-navy transition-transform group-open:-translate-y-[5px] group-open:-rotate-45"></span>
+    </span>
+  </summary>
+  <nav aria-label="Principal móvil">
+    <ul class="px-2 pb-3 pt-1 max-h-[50vh] overflow-y-auto">
+      {
+        SITE.nav.map((item) => (
+          <li>
+            <a href={item.href} class={linkClass(item.href)}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</details>
+
+<!-- Escritorio -->
+<nav aria-label="Principal" class="hidden md:block border-t border-neutral-100">
+  <ul class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-center gap-0 py-2">
+    {
+      SITE.nav.map((item, index) => (
+        <>
+          {index > 0 && (
+            <li class="w-px h-4 bg-neutral-200 mx-1" aria-hidden="true" />
+          )}
+          <li>
+            <a href={item.href} class={linkClass(item.href)}>
+              {item.label}
+            </a>
+          </li>
+        </>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  function cerrarMenuMovil() {
+    const nav = document.getElementById('mobile-nav');
+    if (nav instanceof HTMLDetailsElement) nav.open = false;
+  }
+
+  document.getElementById('mobile-nav')?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', cerrarMenuMovil);
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    document.getElementById('mobile-nav')?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', cerrarMenuMovil);
+    });
+  });
+</script>
+
+<style>
+  .mobile-nav-summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

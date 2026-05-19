@@ -1,0 +1,17 @@
+---
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className = '' } = Astro.props;
+---
+
+<p
+  class:list={[
+    'text-eyebrow uppercase font-semibold text-gold tracking-[0.25em] mb-3',
+    className,
+  ]}
+>
+  {label}
+</p>

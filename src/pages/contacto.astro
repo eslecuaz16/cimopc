@@ -1,0 +1,102 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<PageLayout
+  title="Contacto"
+  description="Contacte a CIMOPC: correo, ubicación y formulario para afiliaciones, eventos y prensa."
+  pageTitle="Contacto"
+  eyebrow="Escríbenos"
+>
+  <p>
+    Para afiliaciones, convocatorias, prensa o información general, utilice el formulario o los
+    datos de contacto directo.
+  </p>
+
+  <ul class="not-prose text-sm text-neutral-600 space-y-2 my-6">
+    <li>
+      <strong class="text-navy">Correo:</strong>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </li>
+    <li>
+      <strong class="text-navy">Sede:</strong> {SITE.location}, México
+    </li>
+  </ul>
+
+  <form
+    name="contacto"
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    class="not-prose space-y-4 max-w-lg"
+  >
+    <input type="hidden" name="form-name" value="contacto" />
+    <p class="hidden">
+      <label>No llenar: <input name="bot-field" /></label>
+    </p>
+
+    <div>
+      <label for="nombre" class="block text-[10px] tracking-widest uppercase text-navy font-semibold mb-1">
+        Nombre completo
+      </label>
+      <input
+        type="text"
+        id="nombre"
+        name="nombre"
+        required
+        class="w-full border border-neutral-200 rounded-sm px-3 py-2 text-sm focus:outline-none focus:border-gold"
+      />
+    </div>
+
+    <div>
+      <label for="email" class="block text-[10px] tracking-widest uppercase text-navy font-semibold mb-1">
+        Correo electrónico
+      </label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        class="w-full border border-neutral-200 rounded-sm px-3 py-2 text-sm focus:outline-none focus:border-gold"
+      />
+    </div>
+
+    <div>
+      <label for="delegacion" class="block text-[10px] tracking-widest uppercase text-navy font-semibold mb-1">
+        Delegación (opcional)
+      </label>
+      <input
+        type="text"
+        id="delegacion"
+        name="delegacion"
+        class="w-full border border-neutral-200 rounded-sm px-3 py-2 text-sm focus:outline-none focus:border-gold"
+      />
+    </div>
+
+    <div>
+      <label for="mensaje" class="block text-[10px] tracking-widest uppercase text-navy font-semibold mb-1">
+        Mensaje
+      </label>
+      <textarea
+        id="mensaje"
+        name="mensaje"
+        rows="5"
+        required
+        class="w-full border border-neutral-200 rounded-sm px-3 py-2 text-sm focus:outline-none focus:border-gold"
+      />
+    </div>
+
+    <button
+      type="submit"
+      class="bg-navy text-white text-[10px] tracking-widest uppercase px-6 py-3 rounded-sm hover:bg-navy-light transition-colors"
+    >
+      Enviar mensaje
+    </button>
+  </form>
+
+  <p class="text-xs text-neutral-400 mt-4">
+    Formulario compatible con Netlify Forms. Para Formspree, actualice el atributo <code>action</code>
+    del formulario.
+  </p>
+</PageLayout>

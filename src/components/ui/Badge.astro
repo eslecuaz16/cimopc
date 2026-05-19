@@ -1,0 +1,23 @@
+---
+interface Props {
+  label: string;
+  variant?: 'navy' | 'gold' | 'neutral';
+}
+
+const { label, variant = 'navy' } = Astro.props;
+
+const variants = {
+  navy: 'bg-navy/10 text-navy border-navy/20',
+  gold: 'bg-gold/10 text-gold border-gold/30',
+  neutral: 'bg-neutral-100 text-neutral-600 border-neutral-200',
+};
+---
+
+<span
+  class:list={[
+    'inline-block text-[9px] tracking-[0.2em] uppercase font-semibold px-2 py-1 border rounded-sm',
+    variants[variant],
+  ]}
+>
+  {label}
+</span>

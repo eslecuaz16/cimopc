@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/ui/SectionLabel.astro';
+import GoldBand from '../components/ui/GoldBand.astro';
+import ReglamentoCapitulo from '../components/sections/ReglamentoCapitulo.astro';
+import TablerIcon from '../components/ui/TablerIcon.astro';
+import Button from '../components/ui/Button.astro';
+import { SITE } from '../data/site';
+import {
+  CAPITULOS,
+  DISPOSICIONES_GENERALES,
+  INDICE_REGLAMENTO,
+  PRINCIPIOS_REGLAMENTO,
+} from '../data/reglamento';
+---
+
+<BaseLayout
+  title="Reglamento"
+  description="Reglamento interno y normativa institucional de CIMOPC: afiliación, protocolo, uniforme y sanciones."
+>
+  <!-- Encabezado -->
+  <header class="bg-cream border-b border-neutral-100 py-14 px-4">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-[1fr_auto] gap-10 items-end">
+      <div class="max-w-2xl">
+        <SectionLabel label="Normativa institucional" />
+        <h1 class="font-display text-4xl md:text-5xl font-bold text-navy leading-tight">
+          Reglamento <em class="text-gold italic">interno</em>
+        </h1>
+        <p class="text-neutral-600 mt-5 leading-relaxed">
+          Marco de conducta, protocolo y participación que rige a los miembros afiliados de la
+          Confederación, en congruencia con los estatutos de la asociación civil.
+        </p>
+      </div>
+
+      <aside
+        class="bg-navy text-white p-8 rounded-sm border-t-[7px] border-gold min-w-[260px] shrink-0"
+        aria-label="Documento oficial"
+      >
+        <span class="flex h-10 w-10 items-center justify-center rounded-sm bg-white/10 text-gold mb-4">
+          <TablerIcon name="book" size={22} />
+        </span>
+        <p class="text-[10px] tracking-[0.25em] uppercase text-white/50">Documento vigente</p>
+        <p class="font-display text-xl font-bold mt-1">Reglamento CIMOPC</p>
+        <p class="text-xs text-white/55 mt-3 leading-relaxed">
+          Versión resumida en línea. Solicite el PDF completo para uso oficial de su delegación.
+        </p>
+        <a
+          href={`mailto:${SITE.email}?subject=Solicitud%20Reglamento%20CIMOPC%20PDF`}
+          class="mt-5 inline-flex items-center gap-2 text-[10px] tracking-widest uppercase text-gold hover:text-gold-light transition-colors font-semibold"
+        >
+          <TablerIcon name="file-type-pdf" size={16} />
+          Solicitar PDF
+        </a>
+      </aside>
+    </div>
+  </header>
+
+  <GoldBand
+    items={['Afiliación', 'Protocolo', 'Uniforme', 'Sanciones', 'Debido proceso']}
+  />
+
+  <!-- Contenido: índice + capítulos -->
+  <section class="py-16 px-4">
+    <div class="max-w-7xl mx-auto lg:grid lg:grid-cols-[240px_1fr] lg:gap-14 items-start">
+      <nav
+        class="hidden lg:block sticky top-28"
+        aria-label="Índice del reglamento"
+      >
+        <p class="text-[10px] tracking-[0.25em] uppercase text-gold font-semibold mb-4">
+          Índice
+        </p>
+        <ul class="space-y-2 border-l-2 border-gold/20 pl-4">
+          {
+            INDICE_REGLAMENTO.map((entry) => (
+              <li>
+                <a
+                  href={`#${entry.id}`}
+                  class="text-sm text-neutral-500 hover:text-navy transition-colors leading-snug block py-1"
+                >
+                  {entry.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="min-w-0 space-y-8">
+        <!-- Índice móvil -->
+        <details class="lg:hidden bg-cream border border-neutral-100 rounded-sm p-4">
+          <summary
+            class="text-[10px] tracking-widest uppercase text-navy font-semibold cursor-pointer"
+          >
+            Ver índice del reglamento
+          </summary>
+          <ul class="mt-4 space-y-2">
+            {
+              INDICE_REGLAMENTO.map((entry) => (
+                <li>
+                  <a
+                    href={`#${entry.id}`}
+                    class="text-sm text-neutral-600 hover:text-gold transition-colors"
+                  >
+                    {entry.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+
+        <!-- Disposiciones generales -->
+        <article
+          id="disposiciones-generales"
+          class="scroll-mt-28 bg-navy text-white rounded-sm p-8 md:p-10"
+        >
+          <div class="flex items-start gap-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-gold/20 text-gold">
+              <TablerIcon name="file-text" size={22} />
+            </span>
+            <div>
+              <h2 class="font-display text-2xl font-bold">Disposiciones generales</h2>
+              <p class="text-white/70 mt-4 leading-relaxed text-sm md:text-base">
+                {DISPOSICIONES_GENERALES}
+              </p>
+            </div>
+          </div>
+        </article>
+
+        {CAPITULOS.map((capitulo) => <ReglamentoCapitulo capitulo={capitulo} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Principios rectores -->
+  <section class="py-20 px-4 bg-cream border-t border-neutral-100">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <SectionLabel label="Principios rectores" />
+        <h2 class="font-display text-3xl font-bold text-navy">Compromiso institucional</h2>
+        <p class="text-neutral-600 mt-4 leading-relaxed">
+          El reglamento refleja los valores de {SITE.name} y garantiza un marco claro para todas las
+          delegaciones afiliadas.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        {
+          PRINCIPIOS_REGLAMENTO.map((p) => (
+            <article class="bg-white border border-neutral-100 rounded-sm p-6 shadow-sm">
+              <span class="flex h-10 w-10 items-center justify-center rounded-sm bg-navy/5 text-gold mb-4">
+                <TablerIcon name={p.icon} size={22} />
+              </span>
+              <h3 class="font-display text-xl font-bold text-navy">{p.title}</h3>
+              <p class="text-sm text-neutral-600 mt-2 leading-relaxed">{p.text}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div
+        class="mt-14 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 bg-navy rounded-sm p-8 md:p-10"
+      >
+        <div>
+          <p class="font-display text-2xl font-bold text-white">¿Necesita el documento completo?</p>
+          <p class="text-white/60 text-sm mt-2 max-w-md">
+            Escríbanos para recibir el reglamento en PDF o aclarar dudas sobre afiliación y protocolo
+            de su delegación.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <Button href={`mailto:${SITE.email}`} variant="gold" size="sm">
+            {SITE.email}
+          </Button>
+          <Button href="/contacto" variant="outline" size="sm">
+            Formulario de contacto
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

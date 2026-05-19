@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/ui/Badge.astro';
+import { formatDate } from '../../utils/formatDate';
+
+export async function getStaticPaths() {
+  const eventos = await getCollection('eventos');
+  return eventos.map((evento) => ({
+    params: { slug: evento.id },
+    props: { evento },
+  }));
+}
+
+const { evento } = Astro.props;
+const { Content } = await render(evento);
+const { titulo, fecha, lugar, tipo, descripcion } = evento.data;
+---
+
+<BaseLayout
+  title={titulo}
+  description={descripcion}
+>
+  <article class="max-w-3xl mx-auto px-4 py-12">
+    <Badge label={tipo} variant="gold" />
+    <h1 class="font-display text-4xl font-bold text-navy mt-4">{titulo}</h1>
+    <p class="text-gold text-sm mt-2 font-semibold tracking-wide">
+      {formatDate(fecha)} · {lugar}
+    </p>
+    <div class="prose prose-neutral mt-8 prose-headings:font-display prose-headings:text-navy">
+      <Content />
+    </div>
+    <p class="mt-10">
+      <a
+        href="/eventos-2026"
+        class="text-[10px] tracking-widest uppercase text-navy border-b-2 border-gold pb-1 hover:text-gold transition-colors"
+      >
+        ← Volver a eventos
+      </a>
+    </p>
+  </article>
+</BaseLayout>

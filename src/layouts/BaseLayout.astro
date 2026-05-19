@@ -1,0 +1,57 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Ribbon from '../components/layout/Ribbon.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import SEOHead from '../components/seo/SEOHead.astro';
+import GoldBand from '../components/ui/GoldBand.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  canonical?: string;
+  showGoldBand?: boolean;
+}
+
+const {
+  title,
+  description,
+  image,
+  canonical,
+  showGoldBand = true,
+} = Astro.props;
+
+const goldBandItems = [
+  'Confederación Internacional',
+  'Motociclistas Oficiales',
+  'Policías de Caminos',
+];
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <SEOHead title={title} description={description} image={image} canonical={canonical} />
+    <ClientRouter />
+  </head>
+  <body>
+    <Ribbon />
+    {showGoldBand && <GoldBand items={goldBandItems} />}
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,44 @@
+---
+import { DELEGACIONES } from '../../data/delegaciones';
+import SectionLabel from '../ui/SectionLabel.astro';
+
+interface Props {
+  showMapLink?: boolean;
+}
+
+const { showMapLink = true } = Astro.props;
+---
+
+<section class="py-20 px-4 bg-navy">
+  <div class="max-w-7xl mx-auto text-center mb-10">
+    <SectionLabel label="Red nacional e internacional" class="!text-gold" />
+    <h2 class="font-display text-3xl font-bold text-white">Delegaciones afiliadas</h2>
+    <p class="text-white/50 text-sm mt-3 max-w-xl mx-auto">
+      Representaciones activas en México y el extranjero, unidas bajo los estatutos de la
+      Confederación.
+    </p>
+  </div>
+  <div class="max-w-5xl mx-auto flex flex-wrap justify-center gap-2">
+    {
+      DELEGACIONES.filter((d) => d.activa).map((d) => (
+        <span class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-sm px-3 py-2 text-white/80 text-xs">
+          <span class="w-1.5 h-1.5 bg-gold rounded-full shrink-0" aria-hidden="true" />
+          {d.nombre}
+          <span class="text-white/30 text-[10px]">({d.estado})</span>
+        </span>
+      ))
+    }
+  </div>
+  {
+    showMapLink && (
+      <p class="text-center mt-8">
+        <a
+          href="/delegaciones#mapa-delegaciones-titulo"
+          class="text-[10px] tracking-widest uppercase text-gold hover:text-gold-light transition-colors"
+        >
+          Ver mapa 3D de delegaciones →
+        </a>
+      </p>
+    )
+  }
+</section>

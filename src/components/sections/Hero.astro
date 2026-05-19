@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import heroImage from '../../assets/images/hero.jpg';
+import { SITE } from '../../data/site';
+import Button from '../ui/Button.astro';
+import StatsBar from './StatsBar.astro';
+import { formatDate } from '../../utils/formatDate';
+
+interface Props {
+  proximoEvento?: CollectionEntry<'eventos'>;
+}
+
+const { proximoEvento } = Astro.props;
+
+const stats = [
+  { value: '30+', label: 'Años de historia' },
+  { value: '18+', label: 'Delegaciones' },
+  { value: '500+', label: 'Miembros activos' },
+];
+---
+
+<section class="grid lg:grid-cols-[55fr_45fr] min-h-[520px]">
+  <!-- Lado izquierdo: navy + foto -->
+  <div class="relative bg-navy overflow-hidden flex items-center">
+    <Image
+      src={heroImage}
+      alt="Motociclistas oficiales en formación institucional"
+      class="absolute inset-0 w-full h-full object-cover opacity-45"
+      widths={[800, 1200, 1600]}
+      sizes="55vw"
+    />
+    <div class="absolute inset-0 bg-navy/60" aria-hidden="true" />
+
+    <div
+      class="absolute -right-16 top-1/4 w-48 h-48 border-[30px] border-gold/10 rounded-full"
+      aria-hidden="true"
+    />
+    <div
+      class="absolute left-8 bottom-12 w-32 h-32 border-[30px] border-gold/10 rounded-full"
+      aria-hidden="true"
+    />
+
+    <div class="relative z-10 px-8 py-12 lg:py-16 max-w-xl">
+      <h1 class="font-display text-5xl font-bold text-white leading-none">
+        <em class="text-gold italic">Fuerza</em>, Lealtad<br />y Disciplina
+      </h1>
+      <p class="text-white/70 text-sm mt-4 leading-relaxed max-w-md">
+        {SITE.fullName} — institución dedicada a la hermandad, el protocolo y el servicio en las
+        carreteras de México y el mundo.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-8">
+        <Button href="/eventos-2026" variant="gold" size="sm">Eventos 2026</Button>
+        <Button href="/contacto" variant="outline" size="sm">Contáctanos</Button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lado derecho: cream + próximo evento -->
+  <div class="bg-cream flex flex-col">
+    {
+      proximoEvento ? (
+        <div class="flex-1 p-8 flex flex-col justify-center">
+          <p class="text-[9px] tracking-[0.3em] uppercase text-gold font-semibold mb-2">
+            Próximo evento
+          </p>
+          <h2 class="font-display text-2xl font-bold text-navy leading-tight">
+            {proximoEvento.data.titulo}
+          </h2>
+          <p class="text-sm text-neutral-600 mt-3">
+            {formatDate(proximoEvento.data.fecha)} · {proximoEvento.data.lugar}
+          </p>
+          <p class="text-sm text-neutral-500 mt-2 line-clamp-3">
+            {proximoEvento.data.descripcion}
+          </p>
+          <a
+            href={`/eventos-2026/${proximoEvento.id}`}
+            class="inline-block mt-6 text-[10px] tracking-widest uppercase text-navy font-semibold border-b-2 border-gold pb-1 hover:text-gold transition-colors w-fit"
+          >
+            Ver convocatoria
+          </a>
+        </div>
+      ) : (
+        <div class="flex-1 p-8 flex items-center justify-center">
+          <p class="text-neutral-500 text-sm">No hay eventos activos en este momento.</p>
+        </div>
+      )
+    }
+    <StatsBar stats={stats} />
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventsGrid from '../../components/sections/EventsGrid.astro';
+import SectionLabel from '../../components/ui/SectionLabel.astro';
+
+const eventos = await getCollection('eventos');
+const ordenados = eventos.sort((a, b) => a.data.fecha.getTime() - b.data.fecha.getTime());
+---
+
+<BaseLayout
+  title="Eventos 2026"
+  description="Calendario oficial de eventos CIMOPC 2026: nacionales, regionales e internacionales."
+>
+  <div class="bg-cream border-b border-neutral-100 py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+      <SectionLabel label="Calendario oficial" />
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-navy">Eventos 2026</h1>
+      <p class="text-neutral-600 mt-4">
+        Consulte fechas, sedes y convocatorias de todos los eventos programados.
+      </p>
+    </div>
+  </div>
+  <EventsGrid eventos={ordenados} title="Todos los eventos" />
+</BaseLayout>

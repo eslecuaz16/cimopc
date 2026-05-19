@@ -1,0 +1,348 @@
+---
+import { DELEGACIONES_MX, DELEGACIONES_INT } from '../../data/delegaciones';
+import SectionLabel from '../ui/SectionLabel.astro';
+import 'maplibre-gl/dist/maplibre-gl.css';
+
+const puntosJson = JSON.stringify(DELEGACIONES_MX);
+---
+
+<section class="bg-navy-deep py-16 px-4" aria-labelledby="mapa-delegaciones-titulo">
+  <div class="max-w-7xl mx-auto mb-8">
+    <SectionLabel label="Mapa interactivo" class="!text-gold" />
+    <h2 id="mapa-delegaciones-titulo" class="font-display text-3xl font-bold text-white">
+      Delegaciones en México
+    </h2>
+    <p class="text-white/50 text-sm mt-2 max-w-2xl">
+      Vista 3D con relieve. Arrastra para mover, clic derecho + arrastrar para rotar, rueda para
+      acercar. Haz clic en un marcador dorado para ver la delegación.
+    </p>
+  </div>
+
+  <div class="max-w-7xl mx-auto relative rounded-sm overflow-hidden border border-white/10 shadow-2xl">
+    <div
+      id="delegaciones-map"
+      class="delegaciones-map w-full h-[min(70vh,560px)]"
+      data-puntos={puntosJson}
+      role="application"
+      aria-label="Mapa 3D de delegaciones CIMOPC en México"
+    />
+    <div
+      class="absolute bottom-4 left-4 z-10 bg-navy/90 backdrop-blur-sm border border-white/10 rounded-sm px-3 py-2 text-[10px] tracking-wider uppercase text-white/60 pointer-events-none"
+      aria-hidden="true"
+    >
+      <span
+        class="inline-block w-2 h-2 rounded-full bg-gold mr-2 align-middle border border-white"
+      />
+      Delegación activa · {DELEGACIONES_MX.length} en México
+    </div>
+  </div>
+
+  {
+    DELEGACIONES_INT.length > 0 && (
+      <p class="max-w-7xl mx-auto mt-4 text-center text-white/40 text-xs">
+        Delegaciones internacionales ({DELEGACIONES_INT.map((d) => d.nombre).join(', ')}) — consulte
+        el listado completo abajo.
+      </p>
+    )
+  }
+</section>
+
+<script>
+  import maplibregl from 'maplibre-gl';
+  import type { MapLayerMouseEvent } from 'maplibre-gl';
+
+  interface PuntoDelegacion {
+    nombre: string;
+    estado: string;
+    lat: number;
+    lng: number;
+  }
+
+  const MAP_STYLES = [
+    'https://tiles.openfreemap.org/styles/liberty',
+    'https://demotiles.maplibre.org/style.json',
+  ];
+
+  const SOURCE_ID = 'delegaciones-puntos';
+  const LAYER_CIRCLES = 'delegaciones-circulos';
+  const LAYER_HALO = 'delegaciones-halo';
+
+  let mapInstance: maplibregl.Map | null = null;
+  let popupInstance: maplibregl.Popup | null = null;
+  let styleIndex = 0;
+
+  function geojsonFromPuntos(puntos: PuntoDelegacion[]): GeoJSON.FeatureCollection {
+    return {
+      type: 'FeatureCollection',
+      features: puntos.map((p) => ({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
+        properties: { nombre: p.nombre, estado: p.estado },
+      })),
+    };
+  }
+
+  function ajustarVista(map: maplibregl.Map, puntos: PuntoDelegacion[]) {
+    if (puntos.length === 0) return;
+
+    const bounds = new maplibregl.LngLatBounds();
+    for (const p of puntos) {
+      bounds.extend([p.lng, p.lat]);
+    }
+
+    map.fitBounds(bounds, {
+      padding: { top: 80, bottom: 80, left: 50, right: 50 },
+      maxZoom: 5.8,
+      duration: 1000,
+    });
+  }
+
+  function agregarCapasDelegaciones(map: maplibregl.Map, puntos: PuntoDelegacion[]) {
+    if (map.getSource(SOURCE_ID)) return;
+
+    map.addSource(SOURCE_ID, {
+      type: 'geojson',
+      data: geojsonFromPuntos(puntos),
+    });
+
+    map.addLayer({
+      id: LAYER_HALO,
+      type: 'circle',
+      source: SOURCE_ID,
+      paint: {
+        'circle-radius': 14,
+        'circle-color': '#b8963e',
+        'circle-opacity': 0.25,
+        'circle-blur': 0.4,
+      },
+    });
+
+    map.addLayer({
+      id: LAYER_CIRCLES,
+      type: 'circle',
+      source: SOURCE_ID,
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 7, 8, 11],
+        'circle-color': '#b8963e',
+        'circle-stroke-width': 2,
+        'circle-stroke-color': '#ffffff',
+        'circle-opacity': 1,
+      },
+    });
+  }
+
+  function enlazarInteracciones(map: maplibregl.Map) {
+    popupInstance = new maplibregl.Popup({
+      closeButton: false,
+      className: 'delegacion-popup',
+      offset: 12,
+    });
+
+    map.on('click', LAYER_CIRCLES, (e: MapLayerMouseEvent) => {
+      const feature = e.features?.[0];
+      if (!feature?.geometry || feature.geometry.type !== 'Point') return;
+
+      const [lng, lat] = feature.geometry.coordinates as [number, number];
+      const { nombre = '', estado = '' } = feature.properties as {
+        nombre?: string;
+        estado?: string;
+      };
+
+      popupInstance
+        ?.setLngLat([lng, lat])
+        .setHTML(`
+          <p class="delegacion-popup__estado">${estado}</p>
+          <p class="delegacion-popup__nombre">${nombre}</p>
+        `)
+        .addTo(map);
+
+      map.flyTo({
+        center: [lng, lat],
+        zoom: Math.max(map.getZoom(), 6),
+        pitch: 55,
+        duration: 900,
+      });
+    });
+
+    map.on('mouseenter', LAYER_CIRCLES, () => {
+      map.getCanvas().style.cursor = 'pointer';
+    });
+    map.on('mouseleave', LAYER_CIRCLES, () => {
+      map.getCanvas().style.cursor = '';
+    });
+  }
+
+  function configurarMapa(map: maplibregl.Map, puntos: PuntoDelegacion[]) {
+    try {
+      if (!map.getSource('terrain-dem')) {
+        map.addSource('terrain-dem', {
+          type: 'raster-dem',
+          url: 'https://demotiles.maplibre.org/terrain-tiles/tiles.json',
+          tileSize: 256,
+        });
+        map.setTerrain({ source: 'terrain-dem', exaggeration: 1.2 });
+      }
+    } catch {
+      /* relieve opcional */
+    }
+
+    try {
+      map.setFog({
+        color: 'rgb(18, 33, 58)',
+        'high-color': 'rgb(42, 63, 110)',
+        'horizon-blend': 0.06,
+        'space-color': 'rgb(18, 33, 58)',
+        'star-intensity': 0.1,
+      });
+    } catch {
+      /* fog opcional */
+    }
+
+    agregarCapasDelegaciones(map, puntos);
+    enlazarInteracciones(map);
+    ajustarVista(map, puntos);
+  }
+
+  function destruirMapa() {
+    popupInstance?.remove();
+    popupInstance = null;
+    mapInstance?.remove();
+    mapInstance = null;
+  }
+
+  function initMapa() {
+    const container = document.getElementById('delegaciones-map');
+    if (!container) return;
+
+    const puntos: PuntoDelegacion[] = JSON.parse(container.dataset.puntos || '[]');
+    if (puntos.length === 0) return;
+
+    destruirMapa();
+    delete container.dataset.mapReady;
+
+    const map = new maplibregl.Map({
+      container,
+      style: MAP_STYLES[styleIndex] ?? MAP_STYLES[0],
+      center: [-102.5528, 23.6345],
+      zoom: 4.5,
+      pitch: 50,
+      bearing: -15,
+      maxBounds: [
+        [-118.5, 14.5],
+        [-86.5, 33.5],
+      ],
+      attributionControl: true,
+    });
+
+    mapInstance = map;
+    container.dataset.mapReady = 'true';
+
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+
+    map.on('load', () => configurarMapa(map, puntos));
+
+    map.on('error', (e) => {
+      if (styleIndex < MAP_STYLES.length - 1) {
+        styleIndex += 1;
+        map.setStyle(MAP_STYLES[styleIndex]!);
+      } else {
+        console.error('Error al cargar el mapa:', e);
+      }
+    });
+  }
+
+  initMapa();
+  document.addEventListener('astro:page-load', initMapa);
+  document.addEventListener('astro:before-swap', destruirMapa);
+</script>
+
+<style is:global>
+  .delegacion-marker {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .delegacion-marker__dot {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 14px;
+    height: 14px;
+    background: #b8963e;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  }
+
+  .delegacion-marker__pulse {
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: rgba(184, 150, 62, 0.4);
+    animation: delegacion-pulse 2s ease-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes delegacion-pulse {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+
+  .delegacion-popup .maplibregl-popup-content {
+    padding: 10px 14px;
+    background: #1b2b4b;
+    border: 1px solid rgba(184, 150, 62, 0.4);
+    border-radius: 2px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .delegacion-popup .maplibregl-popup-tip {
+    border-top-color: #1b2b4b;
+  }
+
+  .delegacion-popup__estado {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #b8963e;
+    font-weight: 600;
+  }
+
+  .delegacion-popup__nombre {
+    margin: 4px 0 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .delegaciones-map .maplibregl-canvas {
+    outline: none;
+  }
+
+  .delegaciones-map .maplibregl-marker {
+    z-index: 3;
+  }
+
+  .delegaciones-map .maplibregl-ctrl-attrib {
+    font-size: 10px;
+    background: rgba(18, 33, 58, 0.85);
+  }
+</style>

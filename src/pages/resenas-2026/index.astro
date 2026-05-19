@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { formatDate } from '../../utils/formatDate';
+
+const resenas = await getCollection('resenas');
+const ordenadas = resenas.sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+---
+
+<PageLayout
+  title="Reseñas 2026"
+  description="Reseñas y crónicas de eventos oficiales CIMOPC: encuentros, ceremonias y momentos destacados."
+  pageTitle="Reseñas"
+  eyebrow="Crónicas institucionales"
+>
+  <p>Relatos y memorias de los encuentros y actividades oficiales de la Confederación.</p>
+
+  <ul class="not-prose divide-y divide-neutral-100 mt-8">
+    {
+      ordenadas.map((resena) => (
+        <li class="py-6">
+          <a href={`/resenas-2026/${resena.id}`} class="group block">
+            <p class="text-[9px] tracking-[0.3em] uppercase text-gold font-semibold">
+              {formatDate(resena.data.fecha)}
+            </p>
+            <h2 class="font-display text-xl font-bold text-navy group-hover:text-gold transition-colors mt-1">
+              {resena.data.titulo}
+            </h2>
+            <p class="text-sm text-neutral-500 mt-1">{resena.data.lugar}</p>
+            <p class="text-sm text-neutral-600 mt-2">{resena.data.resumen}</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</PageLayout>

@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Nosotros from '../components/sections/Nosotros.astro';
+import EventsGrid from '../components/sections/EventsGrid.astro';
+import GaleriaStrip from '../components/sections/GaleriaStrip.astro';
+import DelegacionesGrid from '../components/sections/DelegacionesGrid.astro';
+import { SITE } from '../data/site';
+
+const eventos = await getCollection('eventos', ({ data }) => data.activo);
+const proximoEvento = eventos.sort((a, b) => a.data.fecha.getTime() - b.data.fecha.getTime())[0];
+const todosEventos = await getCollection('eventos');
+const eventosOrdenados = todosEventos.sort(
+  (a, b) => a.data.fecha.getTime() - b.data.fecha.getTime(),
+);
+---
+
+<BaseLayout
+  title="Inicio"
+  description={`${SITE.fullName}. ${SITE.lema}. Eventos, delegaciones y convocatorias oficiales 2026.`}
+>
+  <Hero proximoEvento={proximoEvento} />
+  <Nosotros />
+  <EventsGrid eventos={eventosOrdenados} limit={3} />
+  <GaleriaStrip />
+  <DelegacionesGrid />
+</BaseLayout>

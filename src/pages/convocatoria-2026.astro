@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import EventCard from '../components/sections/EventCard.astro';
+
+const eventos = await getCollection('eventos', ({ data }) => data.activo);
+const ordenados = eventos.sort((a, b) => a.data.fecha.getTime() - b.data.fecha.getTime());
+---
+
+<PageLayout
+  title="Convocatoria 2026"
+  description="Convocatorias oficiales CIMOPC 2026: encuentros nacionales e internacionales de motociclistas oficiales."
+  pageTitle="Convocatoria 2026"
+  eyebrow="Participación oficial"
+>
+  <p>
+    La Confederación publica las convocatorias vigentes para el año 2026. Revise requisitos,
+    fechas y sedes de cada evento antes de confirmar la participación de su delegación.
+  </p>
+
+  <div class="not-prose grid gap-6 mt-8">
+    {ordenados.map((evento) => <EventCard evento={evento} />)}
+  </div>
+
+  <p class="mt-8">
+    Para dudas sobre inscripción internacional o documentación, escriba a
+    <a href="mailto:contacto@cimopc.org">contacto@cimopc.org</a>.
+  </p>
+</PageLayout>

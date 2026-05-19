@@ -1,0 +1,45 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'outline' | 'gold';
+  size?: 'sm' | 'md';
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  class: className = '',
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center font-medium uppercase tracking-widest transition-colors rounded-sm';
+
+const variants = {
+  primary: 'bg-navy text-white hover:bg-navy-light',
+  outline: 'border border-white/40 text-white hover:bg-white/10',
+  gold: 'bg-gold text-white hover:bg-gold-light',
+};
+
+const sizes = {
+  sm: 'text-[10px] px-5 py-2',
+  md: 'text-xs px-6 py-3',
+};
+
+const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+---
+
+{
+  href ? (
+    <a href={href} class={classes}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes}>
+      <slot />
+    </button>
+  )
+}

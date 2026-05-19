@@ -1,0 +1,140 @@
+{
+  "delegaciones": [
+    {
+      "nombre": "Ciudad de México",
+      "estado": "CDMX",
+      "activa": true,
+      "pais": "MX",
+      "lat": 19.4326,
+      "lng": -99.1332
+    },
+    {
+      "nombre": "Jalisco",
+      "estado": "JAL",
+      "activa": true,
+      "pais": "MX",
+      "lat": 20.6597,
+      "lng": -103.3496
+    },
+    {
+      "nombre": "Nuevo León",
+      "estado": "NL",
+      "activa": true,
+      "pais": "MX",
+      "lat": 25.6866,
+      "lng": -102.9931
+    },
+    {
+      "nombre": "Puebla",
+      "estado": "PUE",
+      "activa": true,
+      "pais": "MX",
+      "lat": 19.0414,
+      "lng": -98.2063
+    },
+    {
+      "nombre": "Veracruz",
+      "estado": "VER",
+      "activa": true,
+      "pais": "MX",
+      "lat": 19.5438,
+      "lng": -96.9102
+    },
+    {
+      "nombre": "Guanajuato",
+      "estado": "GTO",
+      "activa": true,
+      "pais": "MX",
+      "lat": 21.019,
+      "lng": -101.2574
+    },
+    {
+      "nombre": "Chihuahua",
+      "estado": "CHIH",
+      "activa": true,
+      "pais": "MX",
+      "lat": 28.6353,
+      "lng": -106.0889
+    },
+    {
+      "nombre": "Sonora",
+      "estado": "SON",
+      "activa": true,
+      "pais": "MX",
+      "lat": 29.0729,
+      "lng": -110.9559
+    },
+    {
+      "nombre": "Yucatán",
+      "estado": "YUC",
+      "activa": true,
+      "pais": "MX",
+      "lat": 20.9674,
+      "lng": -89.5926
+    },
+    {
+      "nombre": "Quintana Roo",
+      "estado": "QROO",
+      "activa": true,
+      "pais": "MX",
+      "lat": 18.5001,
+      "lng": -88.296
+    },
+    {
+      "nombre": "Baja California",
+      "estado": "BC",
+      "activa": true,
+      "pais": "MX",
+      "lat": 32.6245,
+      "lng": -115.4523
+    },
+    {
+      "nombre": "Estado de México",
+      "estado": "MEX",
+      "activa": true,
+      "pais": "MX",
+      "lat": 19.2826,
+      "lng": -99.6557
+    },
+    {
+      "nombre": "Michoacán",
+      "estado": "MICH",
+      "activa": true,
+      "pais": "MX",
+      "lat": 19.706,
+      "lng": -101.1949
+    },
+    {
+      "nombre": "Oaxaca",
+      "estado": "OAX",
+      "activa": true,
+      "pais": "MX",
+      "lat": 17.0732,
+      "lng": -96.7266
+    },
+    {
+      "nombre": "Chiapas",
+      "estado": "CHIS",
+      "activa": true,
+      "pais": "MX",
+      "lat": 16.7569,
+      "lng": -93.1292
+    },
+    {
+      "nombre": "Texas",
+      "estado": "INT",
+      "activa": true,
+      "pais": "US",
+      "lat": 31.7619,
+      "lng": -106.485
+    },
+    {
+      "nombre": "Vancouver",
+      "estado": "INT",
+      "activa": true,
+      "pais": "CA",
+      "lat": 49.2827,
+      "lng": -123.1207
+    }
+  ]
+}

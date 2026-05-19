@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/ui/SectionLabel.astro';
+import GoldBand from '../components/ui/GoldBand.astro';
+import HistoriaTimeline from '../components/sections/HistoriaTimeline.astro';
+import TablerIcon from '../components/ui/TablerIcon.astro';
+import { SITE } from '../data/site';
+import { HITOS, ESTADISTICAS_HISTORIA } from '../data/historia';
+
+const valores = [
+  {
+    title: 'Disciplina',
+    text: 'Conducta ejemplar en servicio y en actos protocolarios oficiales.',
+    icon: 'shield-check' as const,
+  },
+  {
+    title: 'Hermandad',
+    text: 'Unión entre delegaciones nacionales e internacionales bajo un mismo ideal.',
+    icon: 'users-group' as const,
+  },
+  {
+    title: 'Servicio',
+    text: 'Compromiso permanente con la seguridad vial y la sociedad.',
+    icon: 'building-monument' as const,
+  },
+];
+---
+
+<BaseLayout
+  title="Historia"
+  description={`Historia de CIMOPC desde ${SITE.founded}: tradición, encuentros nacionales y proyección internacional de motociclistas oficiales.`}
+>
+  <!-- Encabezado -->
+  <header class="bg-cream border-b border-neutral-100 py-14 px-4">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-[1fr_auto] gap-10 items-end">
+      <div class="max-w-2xl">
+        <SectionLabel label={`Desde ${SITE.founded}`} />
+        <h1 class="font-display text-4xl md:text-5xl font-bold text-navy leading-tight">
+          Nuestra <em class="text-gold italic">historia</em>
+        </h1>
+        <p class="text-neutral-600 mt-5 leading-relaxed">
+          La trayectoria de CIMOPC es la de una institución que creció junto a quienes sirven en las
+          carreteras con honor, lealtad y representación digna del cuerpo oficial.
+        </p>
+      </div>
+      <aside
+        class="bg-navy text-white p-8 rounded-sm border-t-[7px] border-gold min-w-[240px] shrink-0"
+        aria-label="Datos de fundación"
+      >
+        <p class="font-display text-5xl font-bold text-gold leading-none">{SITE.founded}</p>
+        <p class="text-[10px] tracking-[0.25em] uppercase text-white/50 mt-2">Año de fundación</p>
+        <p class="text-sm text-white/70 mt-4 flex items-center gap-2">
+          <TablerIcon name="map-pin" size={16} class="text-gold shrink-0" />
+          {SITE.location}
+        </p>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Introducción -->
+  <section class="py-16 px-4">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <SectionLabel label="Orígenes" />
+        <h2 class="font-display text-3xl font-bold text-navy leading-tight">
+          Un estandarte para los motociclistas oficiales
+        </h2>
+        <p class="text-neutral-600 mt-5 leading-relaxed">
+          Fundada en <strong class="text-navy">{SITE.founded}</strong> en {SITE.location},{' '}
+          {SITE.fullName} nació con el propósito de unir a cuerpos de tránsito y motociclistas
+          oficiales bajo un mismo compromiso de servicio, disciplina y respeto institucional.
+        </p>
+        <p class="text-neutral-600 mt-4 leading-relaxed">
+          Desde entonces, la Confederación ha sido sede de encuentros nacionales, capacitación
+          continua y representación protocolaria que distingue a sus miembros en México y el
+          extranjero.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        {
+          ESTADISTICAS_HISTORIA.map((stat) => (
+            <div class="bg-cream border border-neutral-100 rounded-sm p-5 text-center">
+              <p class="font-display text-3xl font-bold text-navy">{stat.value}</p>
+              <p class="text-[9px] tracking-[0.2em] uppercase text-neutral-500 mt-2">{stat.label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <GoldBand
+    items={['Fuerza', 'Lealtad', 'Disciplina', SITE.location, `Fundada ${SITE.founded}`]}
+  />
+
+  <HistoriaTimeline hitos={HITOS} />
+
+  <!-- Legado y valores -->
+  <section class="py-20 px-4 bg-cream">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <SectionLabel label="Legado" />
+        <h2 class="font-display text-3xl font-bold text-navy">Proyección y compromiso</h2>
+        <p class="text-neutral-600 mt-4 leading-relaxed">
+          Hoy CIMOPC representa a cientos de motociclistas oficiales con el lema{' '}
+          <strong class="text-navy">{SITE.lema}</strong> como guía en cada acción protocolaria y de
+          servicio en carretera.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        {
+          valores.map((v) => (
+            <article class="bg-white border border-neutral-100 rounded-sm p-6 shadow-sm">
+              <span class="flex h-10 w-10 items-center justify-center rounded-sm bg-navy/5 text-gold mb-4">
+                <TablerIcon name={v.icon} size={22} />
+              </span>
+              <h3 class="font-display text-xl font-bold text-navy">{v.title}</h3>
+              <p class="text-sm text-neutral-600 mt-2 leading-relaxed">{v.text}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <blockquote
+        class="mt-14 border-l-4 border-gold pl-6 py-2 max-w-3xl"
+      >
+        <p class="font-display text-2xl md:text-3xl text-navy italic leading-snug">
+          «Cada kilómetro recorrido en servicio refuerza la historia que construimos juntos.»
+        </p>
+        <footer class="text-[10px] tracking-[0.2em] uppercase text-gold font-semibold mt-4">
+          — {SITE.name}, {SITE.lema}
+        </footer>
+      </blockquote>
+
+      <p class="mt-10">
+        <a
+          href="/eventos-2026"
+          class="inline-block text-[10px] tracking-widest uppercase text-navy font-semibold border-b-2 border-gold pb-1 hover:text-gold transition-colors"
+        >
+          Ver eventos y convocatorias 2026 →
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

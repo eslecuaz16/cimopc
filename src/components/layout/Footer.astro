@@ -1,0 +1,113 @@
+---
+import { SITE } from '../../data/site';
+---
+
+<footer class="bg-navy-deep text-white">
+  <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <img
+          src="/logo-cimopc.png"
+          alt=""
+          width="40"
+          height="48"
+          class="opacity-90"
+          aria-hidden="true"
+        />
+        <div>
+          <p class="font-display text-lg font-bold tracking-wider">{SITE.name}</p>
+          <p class="text-gold text-[9px] tracking-[0.2em] uppercase mt-0.5">{SITE.lema}</p>
+        </div>
+      </div>
+      <p class="text-white/40 text-xs leading-relaxed">{SITE.fullName}</p>
+      <p class="text-white/30 text-xs mt-2">Fundada en {SITE.founded} · {SITE.location}</p>
+    </div>
+
+    <div>
+      <h3 class="text-gold text-[10px] tracking-[0.2em] uppercase font-semibold mb-4">
+        Navegación
+      </h3>
+      <ul class="space-y-2">
+        {
+          SITE.nav.slice(0, 5).map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-white/40 text-xs hover:text-white/70 transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-gold text-[10px] tracking-[0.2em] uppercase font-semibold mb-4">
+        Eventos
+      </h3>
+      <ul class="space-y-2">
+        {
+          SITE.nav.slice(5).map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-white/40 text-xs hover:text-white/70 transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-gold text-[10px] tracking-[0.2em] uppercase font-semibold mb-4">
+        Contacto
+      </h3>
+      <ul class="space-y-2 text-white/40 text-xs">
+        <li>
+          <a href={`mailto:${SITE.email}`} class="hover:text-white/70 transition-colors">
+            {SITE.email}
+          </a>
+        </li>
+        <li>{SITE.location}, México</li>
+      </ul>
+      <div class="flex gap-3 mt-4">
+        <a
+          href={SITE.redes.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-white/40 hover:text-white/70 transition-colors text-xs"
+          aria-label="Facebook"
+        >
+          Facebook
+        </a>
+        <a
+          href={SITE.redes.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-white/40 hover:text-white/70 transition-colors text-xs"
+          aria-label="Instagram"
+        >
+          Instagram
+        </a>
+        <a
+          href={SITE.redes.youtube}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-white/40 hover:text-white/70 transition-colors text-xs"
+          aria-label="YouTube"
+        >
+          YouTube
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 py-4 text-center text-white/30 text-[10px] tracking-wider">
+    © {new Date().getFullYear()} {SITE.fullName}. Todos los derechos reservados.
+  </div>
+</footer>

@@ -1,0 +1,55 @@
+---
+import { SITE } from '../../data/site';
+import SectionLabel from '../ui/SectionLabel.astro';
+import PillarCard from './PillarCard.astro';
+
+const pilares = [
+  {
+    title: 'Institución',
+    icon: 'building-monument' as const,
+    description:
+      'Organización formal con sede en Ciudad de México, reconocida por su protocolo, disciplina y representación de motociclistas oficiales.',
+  },
+  {
+    title: 'Hermandad',
+    icon: 'users-group' as const,
+    description:
+      'Red de delegaciones nacionales e internacionales unidas por valores compartidos y compromiso con el servicio público.',
+  },
+  {
+    title: 'Protocolo',
+    icon: 'shield-check' as const,
+    description:
+      'Estándares de conducta, uniforme y ceremonias que distinguen a los miembros de CIMOPC en cada encuentro oficial.',
+  },
+];
+---
+
+<section id="nosotros" class="py-20 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <SectionLabel label="Quiénes somos" />
+        <h2 class="font-display text-4xl font-bold text-navy leading-tight">
+          Una confederación con <em class="text-gold italic">tradición</em> y proyección internacional
+        </h2>
+        <p class="text-neutral-600 mt-6 leading-relaxed">
+          Desde {SITE.founded}, {SITE.fullName} agrupa a motociclistas oficiales y policías de
+          caminos bajo el lema <strong class="text-navy">{SITE.lema}</strong>, promoviendo la
+          seguridad vial, el respeto institucional y la representación digna del cuerpo en México y
+          el extranjero.
+        </p>
+        <p class="text-neutral-600 mt-4 leading-relaxed">
+          Nuestra sede en {SITE.location} coordina delegaciones estatales y representaciones
+          internacionales, organizando encuentros nacionales, convocatorias y actividades de
+          capacitación continua.
+        </p>
+      </div>
+      <div class="grid gap-4">
+        {pilares.map((p) => (
+          <PillarCard title={p.title} description={p.description} icon={p.icon} />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

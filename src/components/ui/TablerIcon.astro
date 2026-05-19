@@ -1,0 +1,53 @@
+---
+import buildingMonument from '@tabler/icons/outline/building-monument.svg?raw';
+import usersGroup from '@tabler/icons/outline/users-group.svg?raw';
+import shieldCheck from '@tabler/icons/outline/shield-check.svg?raw';
+import mail from '@tabler/icons/outline/mail.svg?raw';
+import mapPin from '@tabler/icons/outline/map-pin.svg?raw';
+import brandFacebook from '@tabler/icons/outline/brand-facebook.svg?raw';
+import brandInstagram from '@tabler/icons/outline/brand-instagram.svg?raw';
+import brandYoutube from '@tabler/icons/outline/brand-youtube.svg?raw';
+import calendarEvent from '@tabler/icons/outline/calendar-event.svg?raw';
+import photo from '@tabler/icons/outline/photo.svg?raw';
+import users from '@tabler/icons/outline/users.svg?raw';
+import fileText from '@tabler/icons/outline/file-text.svg?raw';
+import fileTypePdf from '@tabler/icons/outline/file-type-pdf.svg?raw';
+import book from '@tabler/icons/outline/book.svg?raw';
+import gavel from '@tabler/icons/outline/gavel.svg?raw';
+
+const ICONS = {
+  'building-monument': buildingMonument,
+  'users-group': usersGroup,
+  'shield-check': shieldCheck,
+  mail,
+  'map-pin': mapPin,
+  'brand-facebook': brandFacebook,
+  'brand-instagram': brandInstagram,
+  'brand-youtube': brandYoutube,
+  'calendar-event': calendarEvent,
+  photo,
+  users,
+  'file-text': fileText,
+  'file-type-pdf': fileTypePdf,
+  book,
+  gavel,
+} as const;
+
+export type TablerIconName = keyof typeof ICONS;
+
+interface Props {
+  name: TablerIconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 24, class: className = '' } = Astro.props;
+
+const raw = ICONS[name];
+const svg = raw
+  .replace(/\swidth="24"/, ` width="${size}"`)
+  .replace(/\sheight="24"/, ` height="${size}"`)
+  .replace(/class="[^"]*"/, `class="icon-tabler ${className}"`);
+---
+
+<span class="inline-flex shrink-0 items-center justify-center" set:html={svg} aria-hidden="true" />
