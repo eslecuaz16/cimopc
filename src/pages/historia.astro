@@ -58,10 +58,9 @@ const valores = [
   </header>
 
   <!-- Introducción -->
-  <section class="py-16 px-4">
+  <section class="section-py px-4">
     <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
       <div>
-        <SectionLabel label="Orígenes" />
         <h2 class="font-display text-3xl font-bold text-navy leading-tight">
           Un estandarte para los motociclistas oficiales
         </h2>
@@ -82,7 +81,7 @@ const valores = [
           ESTADISTICAS_HISTORIA.map((stat) => (
             <div class="bg-cream border border-neutral-100 rounded-sm p-5 text-center">
               <p class="font-display text-3xl font-bold text-navy">{stat.value}</p>
-              <p class="text-[9px] tracking-[0.2em] uppercase text-neutral-500 mt-2">{stat.label}</p>
+              <p class="text-[10px] tracking-[0.15em] uppercase text-neutral-600 mt-2">{stat.label}</p>
             </div>
           ))
         }
@@ -97,10 +96,9 @@ const valores = [
   <HistoriaTimeline hitos={HITOS} />
 
   <!-- Legado y valores -->
-  <section class="py-20 px-4 bg-cream">
+  <section class="section-py px-4 bg-cream">
     <div class="max-w-7xl mx-auto">
       <div class="max-w-2xl mb-12">
-        <SectionLabel label="Legado" />
         <h2 class="font-display text-3xl font-bold text-navy">Proyección y compromiso</h2>
         <p class="text-neutral-600 mt-4 leading-relaxed">
           Hoy CIMOPC representa a cientos de motociclistas oficiales con el lema{' '}

@@ -20,7 +20,7 @@ const ordenadas = resenas.sort((a, b) => b.data.fecha.getTime() - a.data.fecha.g
       ordenadas.map((resena) => (
         <li class="py-6">
           <a href={`/resenas-2026/${resena.id}`} class="group block">
-            <p class="text-[9px] tracking-[0.3em] uppercase text-gold font-semibold">
+            <p class="text-[10px] tracking-[0.15em] uppercase text-gold font-semibold">
               {formatDate(resena.data.fecha)}
             </p>
             <h2 class="font-display text-xl font-bold text-navy group-hover:text-gold transition-colors mt-1">

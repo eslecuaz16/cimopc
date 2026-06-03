@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import EventCard from './EventCard.astro';
-import SectionLabel from '../ui/SectionLabel.astro';
 
 interface Props {
   eventos: CollectionEntry<'eventos'>[];
@@ -13,9 +12,8 @@ const { eventos, title = 'Próximos eventos', limit } = Astro.props;
 const list = limit ? eventos.slice(0, limit) : eventos;
 ---
 
-<section class="py-16 px-4 bg-cream">
+<section class="section-py px-4 bg-cream">
   <div class="max-w-7xl mx-auto">
-    <SectionLabel label="Agenda 2026" />
     <h2 class="font-display text-3xl font-bold text-navy mb-8">{title}</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {list.map((evento) => <EventCard evento={evento} />)}

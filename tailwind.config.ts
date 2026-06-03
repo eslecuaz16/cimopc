@@ -18,8 +18,8 @@ export default {
         cream: '#f7f5f0',
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Libre Baskerville"', 'Georgia', 'serif'],
+        sans: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         eyebrow: ['0.625rem', { letterSpacing: '0.25em', lineHeight: '1' }],

@@ -93,7 +93,7 @@ const puntosJson = JSON.stringify(DELEGACIONES_MX);
     map.fitBounds(bounds, {
       padding: { top: 80, bottom: 80, left: 50, right: 50 },
       maxZoom: 5.8,
-      duration: 1000,
+      duration: 600,
     });
   }
 
@@ -160,7 +160,7 @@ const puntosJson = JSON.stringify(DELEGACIONES_MX);
         center: [lng, lat],
         zoom: Math.max(map.getZoom(), 6),
         pitch: 55,
-        duration: 900,
+        duration: 500,
       });
     });
 
@@ -290,6 +290,7 @@ const puntosJson = JSON.stringify(DELEGACIONES_MX);
     background: rgba(184, 150, 62, 0.4);
     animation: delegacion-pulse 2s ease-out infinite;
     pointer-events: none;
+    will-change: transform, opacity;
   }
 
   @keyframes delegacion-pulse {

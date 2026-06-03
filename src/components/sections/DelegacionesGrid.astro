@@ -1,6 +1,5 @@
 ---
 import { DELEGACIONES } from '../../data/delegaciones';
-import SectionLabel from '../ui/SectionLabel.astro';
 
 interface Props {
   showMapLink?: boolean;
@@ -9,9 +8,8 @@ interface Props {
 const { showMapLink = true } = Astro.props;
 ---
 
-<section class="py-20 px-4 bg-navy">
+<section class="section-py px-4 bg-navy">
   <div class="max-w-7xl mx-auto text-center mb-10">
-    <SectionLabel label="Red nacional e internacional" class="!text-gold" />
     <h2 class="font-display text-3xl font-bold text-white">Delegaciones afiliadas</h2>
     <p class="text-white/50 text-sm mt-3 max-w-xl mx-auto">
       Representaciones activas en México y el extranjero, unidas bajo los estatutos de la
