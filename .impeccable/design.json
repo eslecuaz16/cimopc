@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-02T00:00:00Z",
+  "title": "Design System: CIMOPC",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Navy Medianoche",
+        "canonical": "oklch(25% 0.09 255)",
+        "tonalRamp": ["#0a1220", "#111d34", "#1B2B4B", "#243760", "#2e4577", "#3d5a9e", "#6a88c4", "#a8bbdf"]
+      },
+      "navy-deep": {
+        "role": "primary-deep",
+        "displayName": "Azul Profundo",
+        "canonical": "oklch(18% 0.08 255)",
+        "tonalRamp": ["#07101e", "#0d1828", "#12213A", "#1a2e50", "#223a66", "#324d83", "#6079af", "#a0b2d6"]
+      },
+      "navy-light": {
+        "role": "primary-hover",
+        "displayName": "Índigo de Guardia",
+        "canonical": "oklch(32% 0.09 255)",
+        "tonalRamp": ["#0f1a2e", "#182744", "#1B2B4B", "#2a3f6e", "#344f8a", "#4464a8", "#7a95cc", "#b8c8e8"]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Dorado de Placa",
+        "canonical": "oklch(67% 0.12 85)",
+        "tonalRamp": ["#3d2a00", "#5c3f00", "#7d5500", "#9e6d00", "#B8963E", "#d4b060", "#e8cc90", "#f5e8c4"]
+      },
+      "gold-light": {
+        "role": "secondary-hover",
+        "displayName": "Latón Claro",
+        "canonical": "oklch(74% 0.10 85)",
+        "tonalRamp": ["#4a3300", "#6b4a00", "#8e6200", "#b07c00", "#d4a020", "#d4b060", "#e8cc90", "#f5e8c4"]
+      },
+      "cream": {
+        "role": "neutral-bg",
+        "displayName": "Crema Oficial",
+        "canonical": "oklch(97% 0.01 90)",
+        "tonalRamp": ["#524f47", "#736f66", "#9b9690", "#c4c0bb", "#ddd9d5", "#eceae6", "#f2f0ec", "#f7f5f0"]
+      },
+      "surface": {
+        "role": "neutral-surface",
+        "displayName": "Blanco de Superficie",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": ["#525252", "#737373", "#a3a3a3", "#d4d4d4", "#e5e5e5", "#f0f0f0", "#f8f8f8", "#ffffff"]
+      },
+      "ink": {
+        "role": "neutral-ink",
+        "displayName": "Tinta Principal",
+        "canonical": "oklch(35% 0 0)",
+        "tonalRamp": ["#171717", "#262626", "#404040", "#525252", "#737373", "#a3a3a3", "#d4d4d4", "#f5f5f5"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Institucional",
+        "purpose": "H1 en páginas interiores y hero. Máximo 48px. Cormorant Garamond 700 con itálica opcional en una palabra para énfasis."
+      },
+      "headline": {
+        "displayName": "Headline de Sección",
+        "purpose": "H2 de secciones principales. 30px. Cormorant Garamond 700."
+      },
+      "title": {
+        "displayName": "Título de Componente",
+        "purpose": "H3 en cards y subtítulos. 20px. Cormorant Garamond 700."
+      },
+      "body": {
+        "displayName": "Cuerpo de Lectura",
+        "purpose": "Párrafos de contenido. DM Sans 400, 14px, línea 1.6. Máximo 65-75ch."
+      },
+      "label": {
+        "displayName": "Etiqueta Funcional",
+        "purpose": "Eyebrows selectivos, fechas, badges, nav. DM Sans 600, 10px, tracking 0.15em, UPPERCASE. Solo texto corto."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none-default",
+        "value": "none",
+        "purpose": "Reposo de todos los componentes. El sistema es plano por defecto."
+      },
+      {
+        "name": "hover-lift",
+        "value": "0 1px 3px rgba(0,0,0,0.08)",
+        "purpose": "Señal de estado hover en EventCard y PillarCard únicamente. No decorativo en reposo."
+      },
+      {
+        "name": "header-scroll",
+        "value": "0 1px 2px rgba(0,0,0,0.05)",
+        "purpose": "Header sticky al hacer scroll. Separación visual mínima del contenido."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-state",
+        "value": "150ms ease-out",
+        "purpose": "Transiciones de color y hover en la mayoría de componentes interactivos."
+      },
+      {
+        "name": "ease-transform",
+        "value": "200ms ease-out",
+        "purpose": "Transformaciones de escala (hover en galería, image zoom). Máximo para high-frequency interactions."
+      },
+      {
+        "name": "ease-press",
+        "value": "transform 150ms ease-out",
+        "purpose": "Press state: scale(0.97) en todos los botones. Feedback táctil inmediato."
+      },
+      {
+        "name": "map-fly",
+        "value": "500ms",
+        "purpose": "flyTo en MapLibre al clicar marcador de delegación."
+      },
+      {
+        "name": "map-fit",
+        "value": "600ms",
+        "purpose": "fitBounds en MapLibre al cargar el mapa."
+      },
+      {
+        "name": "pulse-marker",
+        "value": "delegacion-pulse 2s ease-out infinite",
+        "purpose": "Anillo de pulso sonar en marcadores de mapa. Decorativo; se desactiva con prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px", "purpose": "Mobile landscape / tablet pequeño." },
+      { "name": "md", "value": "768px", "purpose": "Tablet. Activa desktop nav, muestra ribbon completo." },
+      { "name": "lg", "value": "1024px", "purpose": "Desktop. Activa hero split 55/45, grid de 2 columnas en Nosotros." },
+      { "name": "xl", "value": "1280px", "purpose": "max-w-7xl para contenedores principales." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón Primary",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal sobre fondos claros. Navy sólido, forma cuadrada.",
+      "html": "<button class=\"ds-btn-primary\">Eventos 2026</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; background-color: #1B2B4B; color: #ffffff; font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 24px; border-radius: 2px; border: none; cursor: pointer; transition: background-color 150ms ease-out, transform 150ms ease-out; } .ds-btn-primary:hover { background-color: #2a3f6e; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px #B8963E, 0 0 0 4px #ffffff; }"
+    },
+    {
+      "name": "Botón Gold",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "CTA sobre fondos navy o cuando la acción principal requiere el acento dorado.",
+      "html": "<button class=\"ds-btn-gold\">Convocatoria 2026</button>",
+      "css": ".ds-btn-gold { display: inline-flex; align-items: center; justify-content: center; background-color: #B8963E; color: #ffffff; font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.625rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 20px; border-radius: 2px; border: none; cursor: pointer; transition: background-color 150ms ease-out, transform 150ms ease-out; } .ds-btn-gold:hover { background-color: #d4b060; } .ds-btn-gold:active { transform: scale(0.97); } .ds-btn-gold:focus-visible { outline: none; box-shadow: 0 0 0 2px #1B2B4B, 0 0 0 4px #ffffff; }"
+    },
+    {
+      "name": "Botón Outline",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Acción secundaria sobre fondos navy. Borde semitransparente, texto blanco.",
+      "html": "<button class=\"ds-btn-outline\">Contáctanos</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; background-color: transparent; color: #ffffff; font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.625rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 20px; border-radius: 2px; border: 1px solid rgba(255,255,255,0.40); cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-outline:hover { background-color: rgba(255,255,255,0.10); } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 2px #B8963E; }"
+    },
+    {
+      "name": "EventCard",
+      "kind": "card",
+      "refersTo": "event-card",
+      "description": "Tarjeta de evento con borde superior de 7px como clasificador de tipo. Navy = nacional, gold = internacional.",
+      "html": "<article class=\"ds-event-card ds-event-card--nacional\"><a href=\"#\" class=\"ds-event-card__link\"><p class=\"ds-event-card__date\">NOV · 08</p><h3 class=\"ds-event-card__title\">Encuentro Nacional 2026</h3><p class=\"ds-event-card__place\">Guadalajara, Jalisco</p><p class=\"ds-event-card__desc\">Convocatoria para delegaciones del occidente del país y representaciones internacionales invitadas.</p><span class=\"ds-event-card__cta\">Ver detalles →</span></a></article>",
+      "css": ".ds-event-card { background-color: #ffffff; border: 1px solid #e5e5e5; border-top-width: 7px; transition: border-color 150ms ease-out; } .ds-event-card--nacional { border-top-color: #1B2B4B; } .ds-event-card--internacional { border-top-color: #B8963E; } .ds-event-card--regional { border-top-color: #4a6a8a; } .ds-event-card:hover { border-color: rgba(184,150,62,0.40); border-top-color: inherit; } .ds-event-card__link { display: block; padding: 20px; text-decoration: none; color: inherit; } .ds-event-card__date { font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #B8963E; margin: 0 0 8px; } .ds-event-card__title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1rem; font-weight: 700; color: #1B2B4B; line-height: 1.3; margin: 0 0 8px; } .ds-event-card__place { font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.75rem; color: #737373; margin: 0 0 12px; } .ds-event-card__desc { font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.875rem; color: #525252; line-height: 1.6; margin: 0 0 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .ds-event-card__cta { font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B8963E; }"
+    },
+    {
+      "name": "Badge Gold",
+      "kind": "chip",
+      "refersTo": "badge-gold",
+      "description": "Etiqueta de clasificación en tono dorado. Para tipo de evento o categoría institucional.",
+      "html": "<span class=\"ds-badge ds-badge--gold\">Internacional</span>",
+      "css": ".ds-badge { display: inline-block; font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 8px; border-radius: 2px; border: 1px solid; } .ds-badge--gold { background-color: rgba(184,150,62,0.10); color: #B8963E; border-color: rgba(184,150,62,0.30); } .ds-badge--navy { background-color: rgba(27,43,75,0.10); color: #1B2B4B; border-color: rgba(27,43,75,0.20); } .ds-badge--neutral { background-color: #f5f5f5; color: #525252; border-color: #e5e5e5; }"
+    },
+    {
+      "name": "GoldBand",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Franja institucional dorada con términos separados por puntos. Componente signature del sistema; aparece entre header y hero, y al inicio de secciones de transición.",
+      "html": "<div class=\"ds-gold-band\"><ul class=\"ds-gold-band__list\"><li>Fuerza</li><li class=\"ds-gold-band__dot\" aria-hidden=\"true\"></li><li>Lealtad</li><li class=\"ds-gold-band__dot\" aria-hidden=\"true\"></li><li>Disciplina</li><li class=\"ds-gold-band__dot\" aria-hidden=\"true\"></li><li>Ciudad de México</li></ul></div>",
+      "css": ".ds-gold-band { background-color: #B8963E; padding: 10px 24px; } .ds-gold-band__list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 16px; list-style: none; margin: 0; padding: 0; font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.85); } .ds-gold-band__dot { width: 4px; height: 4px; background-color: rgba(255,255,255,0.30); border-radius: 50%; flex-shrink: 0; }"
+    },
+    {
+      "name": "Nav Item (desktop)",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Ítem de navegación principal en desktop. Estado activo con subrayado dorado de 2px.",
+      "html": "<nav class=\"ds-nav\"><ul class=\"ds-nav__list\"><li><a href=\"/\" class=\"ds-nav__link ds-nav__link--active\">Nosotros</a></li><li class=\"ds-nav__sep\" aria-hidden=\"true\"></li><li><a href=\"/historia\" class=\"ds-nav__link\">Historia</a></li><li class=\"ds-nav__sep\" aria-hidden=\"true\"></li><li><a href=\"/eventos-2026\" class=\"ds-nav__link\">Eventos 2026</a></li><li class=\"ds-nav__sep\" aria-hidden=\"true\"></li><li><a href=\"/contacto\" class=\"ds-nav__link\">Contacto</a></li></ul></nav>",
+      "css": ".ds-nav { border-top: 1px solid #e5e5e5; } .ds-nav__list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0; padding: 8px 16px; list-style: none; margin: 0; } .ds-nav__link { display: block; padding: 4px 8px; font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.625rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: #737373; text-decoration: none; transition: color 150ms ease-out; } .ds-nav__link:hover { color: #1B2B4B; } .ds-nav__link--active { color: #1B2B4B; border-bottom: 2px solid #B8963E; padding-bottom: 2px; } .ds-nav__sep { width: 1px; height: 16px; background-color: #e5e5e5; margin: 0 4px; list-style: none; }"
+    },
+    {
+      "name": "Input de texto",
+      "kind": "input",
+      "refersTo": null,
+      "description": "Campo de formulario. Focus con borde dorado, sin outline nativo.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field__label\" for=\"ds-nombre\">Nombre completo</label><input class=\"ds-field__input\" id=\"ds-nombre\" type=\"text\" placeholder=\"Ej. Juan Pérez Hernández\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; } .ds-field__label { font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1B2B4B; } .ds-field__input { width: 100%; background-color: #ffffff; border: 1px solid #e5e5e5; border-radius: 2px; padding: 8px 12px; font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.875rem; color: #404040; transition: border-color 150ms ease-out; } .ds-field__input::placeholder { color: #a3a3a3; } .ds-field__input:focus { outline: none; border-color: #B8963E; } .ds-field__input:focus-visible { outline: none; border-color: #B8963E; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Placa",
+    "overview": "Este sistema visual deriva su lenguaje de la credencial oficial: el escudo de identificación policial. Navy como tela de uniforme; dorado como metal pulido; blanco como papel de parte oficial. Cada elemento tipográfico tiene el peso de texto grabado, no impreso. La jerarquía no se decora, se impone por tamaño y contraste de peso.\n\nEl sistema rechaza explícitamente la estética de club de motociclistas, la apariencia de landing page SaaS, y la torpeza gubernamental burocrática. La institución tiene más de treinta años. El diseño comunica permanencia, no lanzamiento.\n\nLa estrategia de color es Committed: el navy cubre el 40-60% de las superficies clave. El dorado opera como acento de alta precisión. Su rareza es el punto.",
+    "keyCharacteristics": [
+      "Tipografía serif display con itálica para énfasis, no para decoración",
+      "Superficies planas sin sombras decorativas; el color de fondo indica profundidad",
+      "Bordes de 1px como delimitadores de componentes, nunca como franjas laterales de color",
+      "Espaciado de sección fluido con clamp(), rítmico y no fijo",
+      "Motion institucional: transiciones de estado únicamente, sin coreografía de entrada",
+      "text-wrap: balance en todos los headings para evitar líneas huérfanas"
+    ],
+    "rules": [
+      {
+        "name": "La Regla del Dorado Escaso",
+        "body": "El dorado aparece en máximo 2-3 puntos por pantalla. Si se ve en más elementos de los que se pueden contar con una mano, hay exceso. Su rareza comunica que señala algo específico.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Navy Completo",
+        "body": "El navy no se diluye con opacidad para crear variantes de tono suave. navy/50 o navy/20 solo son aceptables en overlays fotográficos; nunca como color de superficie independiente.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Serif Reservado",
+        "body": "Cormorant Garamond es exclusivo de H1, H2, H3 y títulos de tarjetas. Nunca en body copy, labels o navegación.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla de la Itálica con Función",
+        "body": "La itálica señala exactamente una palabra por heading: el concepto fundacional. No se usa para decoración general ni en más de una palabra por heading.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Plano Institucional",
+        "body": "Si un componente necesita sombra para levantar su jerarquía en reposo, el problema es de color. Corregir el color de fondo o el borde. Prohibido box-shadow decorativo en reposo.",
+        "section": "elevation"
+      },
+      {
+        "name": "La Regla del Borde Único",
+        "body": "Un componente tiene borde o sombra. Nunca ambos como decoración simultánea.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar navy como color primario de superficie en secciones de alto peso institucional (ribbon, hero, footer, delegaciones).",
+      "Do reservar el dorado para máximo 2-3 puntos de foco por pantalla.",
+      "Do usar itálica de Cormorant Garamond en exactamente una palabra del H1/H2 para señalar el concepto fundacional.",
+      "Do aplicar text-wrap: balance a todos los H1, H2 y H3.",
+      "Do mantener el border-radius en 2px para todos los componentes interactivos.",
+      "Do verificar contraste mínimo 4.5:1 para todo texto sobre fondo blanco o cream.",
+      "Do usar focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 en todos los elementos interactivos.",
+      "Do incluir prefers-reduced-motion: reduce para toda animación."
+    ],
+    "donts": [
+      "Don't usar border-left o border-right mayor a 1px como acento de color en cards.",
+      "Don't añadir box-shadow decorativo en reposo.",
+      "Don't combinar border: 1px solid y box-shadow de blur ≥ 8px en el mismo componente.",
+      "Don't usar border-radius mayor a 4px en cards, secciones o inputs.",
+      "Don't añadir un SectionLabel eyebrow encima de cada sección del sitio.",
+      "Don't usar transition: all. Especificar siempre las propiedades exactas.",
+      "Don't diseñar con la estética de clubes de motociclistas: fuego, cráneos, tipografías script agresivas.",
+      "Don't usar las convenciones visuales de landing pages SaaS: métricas con gradiente, glassmorphism, tarjetas idénticas.",
+      "Don't usar texto menor a 10px en cualquier elemento funcional.",
+      "Don't separar texto del hero con em-dash. Usar coma, dos puntos o punto."
+    ]
+  }
+}
