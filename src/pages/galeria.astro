@@ -1,21 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import galeria1 from '../assets/images/galeria-1.jpg';
-import galeria2 from '../assets/images/galeria-2.jpg';
-import galeria3 from '../assets/images/galeria-3.jpg';
-import galeria4 from '../assets/images/galeria-4.jpg';
-import galeria5 from '../assets/images/galeria-5.jpg';
-import galeria6 from '../assets/images/galeria-6.jpg';
-
-const fotos = [
-  { src: galeria1, alt: 'Desfile protocolario en el centro histórico' },
-  { src: galeria2, alt: 'Ceremonia de apertura del encuentro nacional' },
-  { src: galeria3, alt: 'Formación de motociclistas oficiales' },
-  { src: galeria4, alt: 'Reconocimiento a delegaciones destacadas' },
-  { src: galeria5, alt: 'Encuentro de hermandad institucional' },
-  { src: galeria6, alt: 'Clausura y compromiso institucional' },
-];
+import SectionLabel from '../components/ui/SectionLabel.astro';
+import { GALERIA_FOTOS } from '../data/galeria';
 ---
 
 <BaseLayout
@@ -24,19 +11,20 @@ const fotos = [
 >
   <div class="bg-cream border-b border-neutral-100 py-12 px-4">
     <div class="max-w-7xl mx-auto">
+      <SectionLabel label="Memoria institucional" />
       <h1 class="font-display text-4xl md:text-5xl font-bold text-navy">Galería fotográfica</h1>
     </div>
   </div>
 
   <div class="max-w-7xl mx-auto px-4 py-12 columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
     {
-      fotos.map((foto) => (
+      GALERIA_FOTOS.map((foto) => (
         <figure class="break-inside-avoid mb-4">
           <Image
             src={foto.src}
             alt={foto.alt}
             class="w-full rounded-sm shadow-sm"
-            widths={[300, 500, 700]}
+            widths={[300, 500, 700, 900]}
             sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
           />
         </figure>
