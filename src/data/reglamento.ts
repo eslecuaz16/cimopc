@@ -50,7 +50,7 @@ export const INDICE_REGLAMENTO = [
   { id: 'disposiciones-generales', label: 'Disposiciones generales' },
   ...CAPITULOS.map((c) => ({
     id: c.id,
-    label: `Capítulo ${c.numero} — ${c.titulo}`,
+    label: `Capítulo ${c.numero}: ${c.titulo}`,
   })),
 ];
 

@@ -18,5 +18,8 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  redirects: {
+    '/delegaciones-2': '/delegaciones',
+  },
   integrations: [sitemap()],
 });

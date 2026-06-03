@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/delegaciones-2",  "destination": "/delegaciones", "permanent": true },
+    { "source": "/delegaciones-2/", "destination": "/delegaciones", "permanent": true }
+  ]
+}

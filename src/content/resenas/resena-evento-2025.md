@@ -18,6 +18,6 @@ El **Encuentro Nacional 2025** celebrado en Puebla reunió a más de 400 motocic
 
 ### Testimonio
 
-> «Este encuentro refuerza nuestro compromiso con la institución y con la sociedad que servimos cada día en las carreteras.» — Delegación CDMX
+> «Este encuentro refuerza nuestro compromiso con la institución y con la sociedad que servimos cada día en las carreteras.» (Delegación CDMX)
 
 La próxima edición se celebrará en 2026; consulte la sección de **Eventos 2026** para fechas y convocatoria.
